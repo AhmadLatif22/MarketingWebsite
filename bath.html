@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bath Salt - Al Qamar Salt Enterprises</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            background: #f8f8f8;
+            text-align: right;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .header-top .social-links {
+            display: inline-flex;
+            gap: 15px;
+            margin-right: 20px;
+        }
+
+        .header-top .social-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 75px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .company-main {
+            font-size: 32px;
+            font-weight: bold;
+            color: #8B4513;
+            line-height: 0.5;
+        }
+
+        .logo-text .company-sub {
+            font-size: 18px;
+            font-weight: normal;
+            color: #CD853F;
+            margin-top: 2px;
+        }
+
+        .logo-text .established {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            line-height: 0.1;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+        }
+
+        .dropdown-content a {
+            color: #8B4513 !important;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f9f9f9;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8B4513;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #CD853F;
+        }
+
+        .nav-centered {
+            position: absolute;
+            left: 50%;
+            top: 38%; /* tweak this value if needed */
+            transform: translate(-50%, -50%);
+        }
+
+        .nav-centered ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+
+        /* Bath Salt Page */
+        .bath-salt-page {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .bath-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .bath-text h2 {
+            font-size: 42px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .bath-text .underline {
+            width: 60px;
+            height: 4px;
+            background: #CD853F;
+            margin-bottom: 30px;
+        }
+
+        .bath-text p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .bath-image {
+            text-align: center;
+        }
+
+        .bath-image-container {
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .bath-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .bath-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #8B4513;
+        }
+
+        .bath-tagline {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Products Section */
+        .products-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .products-title h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .products-title .underline {
+            width: 80px;
+            height: 4px;
+            background: #CD853F;
+            margin: 0 auto;
+        }
+
+        .bath-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .product-item {
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-item img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #f5f5f5;
+            transition: all 0.3s ease;
+        }
+
+        .product-image {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .product-item h3 {
+            font-size: 20px;
+            color: #8B4513;
+            margin-bottom: 10px;
+        }
+
+        .product-item p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Company Info Section */
+        .company-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+            align-items: start;
+            margin-bottom: 80px;
+        }
+
+        .company-text h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .company-text p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .info-card {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .info-card h3 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .info-card .underline {
+            width: 60px;
+            height: 3px;
+            background: #CD853F;
+            margin: 0 auto 20px;
+        }
+
+        .info-card p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .info-card strong {
+            color: #333;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            background: #f9f9f9;
+            padding: 60px 0;
+            margin: 60px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-item h3 {
+            font-size: 20px;
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+
+        .benefit-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .quote-section h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .quote-section h2 .highlight {
+            color: #CD853F;
+        }
+
+        .quote-section .underline {
+            width: 80px;
+            height: 4px;
+            background: #CD853F;
+            margin: 0 auto 20px;
+        }
+
+        .quote-section p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quote-btn {
+            background: #8B4513;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .quote-btn:hover {
+            background: #CD853F;
+        }
+
+        /* Footer */
+        footer {
+            background:rgb(117, 81, 53);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #e7ba8d;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #CD853F;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .bath-content,
+            .company-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .bath-products {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bath-text h2 {
+                font-size: 32px;
+            }
+
+            .company-text h2 {
+                font-size: 28px;
+            }
+
+            .product-item img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="social-links">
+                    <a href="mailto:alqamartradingenterprises@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.linkedin.com/company/example" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/example" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://twitter.com/example" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/example" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="header-main">
+                <a href="home.html" class="logo">
+                    <img src="assets/logo.png" alt="Al Qamar Logo" class="logo-img">
+                    <div class="logo-text">
+                        <div class="company-main">Al Qamar</div>
+                        <div class="company-sub">Salt Enterprises</div>
+                        <div class="established">Since 1972</div>
+                    </div>
+                </a>
+                <div class="nav-wrapper">
+                <nav class="nav-centered">
+                    <ul>
+                        <!-- <li><a href="oranges.html">Oranges</a></li> -->
+                        <li class="dropdown">
+                            <a href="edible.html">Edible Salt <i class="fas fa-caret-down"></i></a>
+                            <div class="dropdown-content">
+                                <a href="#pink-salt">Pink Salt</a>
+                                <a href="#white-salt">White Salt</a>
+                            </div>
+                        </li>
+                        <li><a href="animal.html">Animal Lick Salt</a></li>
+                        <li><a href="bath.html">Bath Salt</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bath Salt Page -->
+    <section class="bath-salt-page">
+        <div class="container">
+            <!-- Main Content -->
+            <div class="bath-content">
+                <div class="bath-text">
+                    <h2>Bath Salt Manufacturer</h2>
+                    <div class="underline"></div>
+                    <p>
+                        Al Qamar Salt Enterprises is a leading bulk Himalayan bath salt manufacturer & supplier, offering high-quality, Himalayan bath salt products. Our Himalayan rock salt for bath are crafted from pure Himalayan pink salt, mined from the foothills of the Himalayas and known for its therapeutic and healing properties.
+                    </p>
+                    <p>
+                        Packed with essential minerals and nutrients, our Himalayan bath salt products can benefit your skin in numerous ways. They help to balance your skin oil, reduce muscular pain and joint stiffness, exfoliate your damaged skin, and improve circulation.
+                    </p>
+                </div>
+                <div class="bath-image">
+                    <div class="bath-image-container">
+                        <div class="bath-card">
+                            <img src="assets/bath salt.png" alt="Animal Lick Salt" style="height: 300px;width: 430px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Title -->
+            <div class="products-title">
+                <h2>Pink Himalayan Salt Bath Products</h2>
+                <div class="underline"></div>
+            </div>
+
+            <!-- Bath Products Grid -->
+            <div class="bath-products">
+                <div class="product-item">
+                        <img src="assets/salt-chunks.png.webp" alt="Pink Salt Chunks">
+                    <h3>Pink Salt Chunks</h3>
+                    <p>Size: 2-5cm</p>
+                </div>
+                <div class="product-item">
+                    <img src="assets/granules.webp" alt="Pink Salt Granules">
+                    <h3>Salt Granules</h3>
+                    <p>Size: 2-5mm</p>
+                </div>
+                <div class="product-item">
+                    <img src="assets/soap.png.webp" alt="Pink Salt Chunks">
+                    <h3>Salt Soap </h3>
+                    <p>Weight 200g</p>
+                </div>
+                <div class="product-item">
+                    <img src="assets/heart soap.png" alt="Pink Salt Chunks">
+                    <h3>Salt Soap (Heart Shape)</h3>
+                    <p>Weight 160g</p>
+                </div>
+                <div class="product-item">
+                    <img src="assets/deo.png" alt="Pink Salt Chunks">
+                    <h3>Salt Deo Stick</h3>
+                    <p>Weight 150g</p>
+                </div>
+                <div class="product-item">
+                    <img src="assets/balls.png.webp" alt="Pink Salt Chunks">
+                    <h3>Salt Balls</h3>
+                    <p>Weight 190g</p>
+                </div>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="benefits-section">
+                <div class="container">
+                    <div class="products-title">
+                        <h2>Benefits of Himalayan Bath Salt</h2>
+                        <div class="underline"></div>
+                    </div>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <h3>Skin Hydration</h3>
+                            <p>Rich minerals help maintain skin moisture and prevent dryness, leaving your skin soft and supple.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h3>Stress Relief</h3>
+                            <p>Natural therapeutic properties help reduce stress and promote relaxation for overall well-being.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h3>Skin Exfoliation</h3>
+                            <p>Gently removes dead skin cells, revealing smoother and more radiant skin texture.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h3>Muscle Recovery</h3>
+                            <p>Helps soothe sore muscles and reduce inflammation after physical activity or exercise.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company Section -->
+            <div class="company-section">
+                <div class="company-text">
+                    <h2>Al Qamar salt Enterprises</h2>
+                    <p>
+                        Al Qamar Salt Enterprises is a top-ranking Himalayan bath salt wholesale supplier & manufacturer, offering premium-quality bath salts made in accordance with International Quality Standard.
+                    </p>
+                    <p>
+                        In addition to Himalayan bath salt, Al Qamar Salt Enterprises offers a variety of bath salt products including salt balls, salt Deo sticks, and salt chunks. These pure products are all designed to help create balance in your body.
+                    </p>
+                    <p>
+                        We supply bath salt products to importers, wholesalers, and brands all over the world in different shapes and sizes and at a competitive price to let our customers attain a custom share in the salt product business.
+                    </p>
+                </div>
+                <div class="info-card">
+                    <h3>On Demand</h3>
+                    <div class="underline"></div>
+                    <p>Any <strong>mesh / grain</strong> size can be produced.</p>
+                    <p>Packing: <strong>Bulk & Retail</strong><br>25 kg, 50 kg, 1M.Ton Jumbo Bags.</p>
+                    <p><strong>Private labels</strong> / brands can be placed.</p>
+                </div>
+            </div>
+
+            <!-- Quote Section -->
+            <div class="quote-section">
+                <h2>Get A <span class="highlight">Quote</span></h2>
+                <div class="underline"></div>
+                <p>
+                     Al Qamar Salt Enterprises is a leading Himalayan bath salt supplier & exporter. If you want to buy Himalayan bath salt at wholesale rate, feel free to contact us.
+                </p>
+                <a href="s_contactus.html" class="quote-btn">REQUEST FOR QUOTATION</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Al Qamar Salt Enterprises</h3>
+                    <p>Leading manufacturer and exporter of premium Himalayan Pink Salt products since 1972. Serving clients worldwide with quality and excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <!-- <p><a href="oranges.html">Oranges</a></p> -->
+                    <p><a href="edible.html">Edible Salt</a></p>
+                    <p><a href="bath.html">Bath Salt</a></p>
+                    <p><a href="animal.html">Animal Lick Salt</a></p>
+                    <p><a href="about.html">About Us</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Products</h3>
+                    <!-- <p><a href="#">Oranges</a></p> -->
+                    <p><a href="#">Pink Salt</a></p>
+                    <p><a href="#">White Salt</a></p>
+                    <p><a href="#">Bath Salt</a></p>
+                    <p><a href="#">Animal Lick Salt</a></p>
+                    <p><a href="#">Private Labeling</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>📧 alqamartradingenterprises@gmail.com</p>
+                    <p>📞 +92 310 4602355</p>
+                    <p>📍 Sargodha, Pakistan</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Al Qamar Salt Enterprises. All rights reserved. | Since 1972</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                header.style.background = 'white';
+            }
+        });
+
+        // Add animation on scroll for cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.product-item, .benefit-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Lick Salt - Al Qamar Salt Enterprises</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            background: #f8f8f8;
+            text-align: right;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .header-top .social-links {
+            display: inline-flex;
+            gap: 15px;
+            margin-right: 20px;
+        }
+
+        .header-top .social-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 75px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .company-main {
+            font-size: 32px;
+            font-weight: bold;
+            color: #8B4513;
+            line-height: 0.5;
+        }
+
+        .logo-text .company-sub {
+            font-size: 18px;
+            font-weight: normal;
+            color: #CD853F;
+            margin-top: 2px;
+        }
+
+        .logo-text .established {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            line-height: 0.1;
+        }
+
+        .nav-centered {
+            position: absolute;
+            left: 50%;
+            top: 38%; /* tweak this value if needed */
+            transform: translate(-50%, -50%);
+        }
+
+        .nav-centered ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 10px 0;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+        }
+
+        .dropdown-content a {
+            color: #8B4513 !important;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f9f9f9;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8B4513;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #CD853F;
+        }
+
+        /* Animal Lick Salt Page */
+        .animal-salt-page {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .animal-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .animal-text h2 {
+            font-size: 42px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .animal-text .underline {
+            width: 60px;
+            height: 4px;
+            background: #CD853F;
+            margin-bottom: 30px;
+        }
+
+        .animal-text p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .animal-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .animal-image img {
+            max-width: 90%;
+            height: auto;
+            /* border-radius: 15px; */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Products Section */
+        .products-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .products-section h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .products-section .underline {
+            width: 80px;
+            height: 4px;
+            background: #CD853F;
+            margin: 0 auto 40px;
+        }
+
+        .lick-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            justify-items: center;
+        }
+
+        .lick-product {
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lick-product::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(205, 133, 63, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .lick-product:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            border: 2px solid #fff6ed;
+        }
+
+        .lick-product:hover::before {
+            left: 100%;
+        }
+
+        .lick-product:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .lick-product:hover h3 {
+            transform: translateY(-2px);
+        }
+
+        .lick-product:hover .product-weight {
+            color: #8B4513;
+            font-weight: 600;
+        }
+
+        .product-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f9f9f9;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .lick-product h3 {
+            font-size: 20px;
+            color: #8B4513;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .product-weight {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Company Info Section */
+        .company-info-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+            align-items: start;
+            margin-bottom: 80px;
+        }
+
+        .company-info-section h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .company-info-section .underline {
+            width: 60px;
+            height: 4px;
+            background: #CD853F;
+            margin-bottom: 30px;
+        }
+
+        .company-info-section p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .on-demand-box {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .on-demand-box h3 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .on-demand-box .underline {
+            width: 60px;
+            height: 3px;
+            background: #CD853F;
+            margin: 0 auto 20px;
+        }
+
+        .on-demand-box p {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .on-demand-box strong {
+            color: #8B4513;
+        }
+
+        .package-image {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .package-box {
+            background: linear-gradient(135deg, #D2B48C, #8B7355);
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            text-align: center;
+            padding: 60px 0;
+            background: #f9f9f9;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .quote-section h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .quote-section .highlight {
+            color: #CD853F;
+        }
+
+        .quote-section .underline {
+            width: 80px;
+            height: 4px;
+            background: #CD853F;
+            margin: 0 auto 30px;
+        }
+
+        .quote-section p {
+            font-size: 16px;
+            color: #666;
+            margin: 0 auto 30px;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .quote-btn {
+            background: #8B4513;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .quote-btn:hover {
+            background: #CD853F;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: rgb(117, 81, 53);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #e7ba8d;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .footer-section a:hover {
+            color: #CD853F;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .nav-wrapper {
+                position: static;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+            
+            .lick-products {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .nav-wrapper {
+                width: 100%;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .animal-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .animal-text {
+                order: 2;
+            }
+
+            .animal-image {
+                order: 1;
+            }
+
+            .lick-products {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .company-info-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .animal-text h2 {
+                font-size: 32px;
+            }
+
+            .products-section h2,
+            .company-info-section h2,
+            .quote-section h2 {
+                font-size: 28px;
+            }
+
+            .quote-section {
+                margin: 40px -20px;
+                border-radius: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .animal-text h2 {
+                font-size: 28px;
+            }
+
+            .products-section h2,
+            .company-info-section h2,
+            .quote-section h2 {
+                font-size: 24px;
+            }
+
+            .lick-product {
+                padding: 20px;
+                max-width: none;
+            }
+
+            .product-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .quote-btn {
+                padding: 12px 30px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="social-links">
+                    <a href="mailto:alqamartradingenterprises@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.linkedin.com/company/example" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/example" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://twitter.com/example" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/example" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="header-main">
+                <a href="home.html" class="logo">
+                    <img src="assets/logo.png" alt="Al Qamar Logo" class="logo-img">
+                    <div class="logo-text">
+                        <div class="company-main">Al Qamar</div>
+                        <div class="company-sub">Salt Enterprises</div>
+                        <div class="established">Since 1972</div>
+                    </div>
+                </a>
+                <div class="nav-wrapper">
+                <nav class="nav-centered">
+                    <ul>
+                        <!-- <li><a href="oranges.html">Oranges</a></li> -->
+                        <li class="dropdown">
+                            <a href="edible.html">Edible Salt <i class="fas fa-caret-down"></i></a>
+                            <div class="dropdown-content">
+                                <a href="#pink-salt">Pink Salt</a>
+                                <a href="#white-salt">White Salt</a>
+                            </div>
+                        </li>
+                        <li><a href="#animal">Animal Lick Salt</a></li>
+                        <li><a href="bath.html">Bath Salt</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Animal Lick Salt Page -->
+    <section class="animal-salt-page">
+        <div class="container">
+            <div class="animal-content">
+                <div class="animal-text">
+                    <h2>Animal Lick Salt</h2>
+                    <div class="underline"></div>
+                    <p>
+                        Our premium himalayan animal lick salt is manufactured from pure Himalayan rock salt derived from mineral-rich deposits of the Himalayas and designed to meet the nutritive needs of different animals.
+                    </p>
+                    <p>
+                        We are lick salt exporter. Our Himalayan Rock Salt for Animals is a reliable and useful way to supplement their diet.
+                    </p>
+                    <p>
+                        Free from chemicals, each animal licking salt provides essential elements that promote strong bones, steady growth, and overall health of your animals.
+                    </p>
+                </div>
+                <div class="animal-image">
+                    <img src="assets/animallick1.png" alt="Animal Lick Salt">
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div class="products-section">
+                <h2>Himalayan Salt Lick Products</h2>
+                <div class="underline"></div>
+            </div>
+
+            <div class="lick-products">
+                <div class="lick-product">                     
+                    <div class="product-image">
+                        <img src="assets/cylindrical.png" alt="Lick Salt Cylinder">
+                    </div>
+                    <h3>Lick Salt Cylinder</h3>                     
+                    <div class="product-weight">Weight: 1-2 kg</div>                 
+                </div>
+                <div class="lick-product">
+                    <div class="product-image">
+                        <img src="assets/animal.png" alt="Lick Salt Square">
+                    </div>
+                    <h3>Lick Salt Square</h3>
+                    <div class="product-weight">Weight: 1-2 kg</div>
+                </div>
+                <div class="lick-product">
+                    <div class="product-image">
+                        <img src="assets/natural-lick-salt.png.webp" alt="Lick Salt Natural">
+                    </div>
+                    <h3>Lick Salt Natural</h3>
+                    <div class="product-weight">Weight: 1-2 kg</div>
+                </div>
+                <div class="lick-product">
+                    <div class="product-image">
+                        <img src="assets/lump.png" alt="Lick Salt Lumps">
+                    </div>
+                    <h3>Lick Salt Lumps</h3>
+                    <div class="product-weight">Weight: 2-10 kg</div>
+                </div>
+                <div class="lick-product">
+                    <div class="product-image">
+                        <img src="assets/feed.webp" alt="Feed Additive">
+                    </div>
+                    <h3>Feed Additive</h3>
+                    <div class="product-weight">Size: 0.5-5.0 mm</div>
+                </div>
+            </div>
+
+            <!-- Company Info Section -->
+            <div class="company-info-section">
+                <div>
+                    <h2>Al Qamar Salt Enterprises - Animal Lick Salt Exporter & Manufacturer</h2>
+                    <div class="underline"></div>
+                    <p>
+                        We are animal lick salt exporter, manufacturer and supplier for Cattle, Rats, Horses, Rabbits Deer, and all other domestic animals.
+                    </p>
+                    <p>
+                        We offer chemical-free and weather-resistant animal salt licks in bulk to traders, brands, and wholesalers all over the world in different shapes and sizes and at a competitive price to let our customers attain a custom share in the salt product business.
+                    </p>
+                </div>
+                <div class="on-demand-box">
+                    <h3>On Demand</h3>
+                    <div class="underline"></div>
+                    <p>Any <strong>size / weight</strong> and <strong>shape</strong> can be produced.</p>
+                    <p><strong>Private labels</strong> / brands can be placed.</p>
+                    <div class="package-image">
+                        <div class="package-box">
+                            Al Qamar Salt Enterprises<br>
+                            Horse Lick Salt
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quote Section -->
+            <div class="quote-section">
+                <h2>Get A <span class="highlight">Quote</span></h2>
+                <div class="underline"></div>
+                <p>
+                    If you want to buy our products, Feel free to contact us and discuss with us your requirements. As a lick salt wholesaler, we would be glad to offer you a price quotation and will try our best to deliver you the best products.
+                </p>
+                <a href="s_contactus.html" class="quote-btn">Request for Quotation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+   <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Al Qamar Salt Enterprises</h3>
+                    <p>Leading manufacturer and exporter of premium Himalayan Pink Salt products since 1972. Serving clients worldwide with quality and excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <!-- <p><a href="oranges.html">Oranges</a></p> -->
+                    <p><a href="edible.html">Edible Salt</a></p>
+                    <p><a href="bath.html">Bath Salt</a></p>
+                    <p><a href="animal.html">Animal Lick Salt</a></p>
+                    <p><a href="about.html">About Us</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Products</h3>
+                    <!-- <p><a href="#">Oranges</a></p> -->
+                    <p><a href="#">Pink Salt</a></p>
+                    <p><a href="#">White Salt</a></p>
+                    <p><a href="#">Bath Salt</a></p>
+                    <p><a href="#">Animal Lick Salt</a></p>
+                    <p><a href="#">Private Labeling</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>📧 alqamartradingenterprises@gmail.com</p>
+                    <p>📞 +92 310 4602355</p>
+                    <p>📍 Sargodha, Pakistan</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Al Qamar Salt Enterprises. All rights reserved. | Since 1972</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'white';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Add animation on scroll for cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all product cards
+        document.querySelectorAll('.lick-product').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading animation
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>

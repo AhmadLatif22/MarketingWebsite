@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Oranges - Al Qamar Trading Enterprises</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            background: #f8f8f8;
+            text-align: right;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .header-top .social-links {
+            display: inline-flex;
+            gap: 15px;
+            margin-right: 20px;
+        }
+
+        .header-top .social-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 75px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .company-main {
+            font-size: 32px;
+            font-weight: bold;
+            color: #8B4513;
+            line-height: 0.5;
+        }
+
+        .logo-text .company-sub {
+            font-size: 18px;
+            font-weight: normal;
+            color: #CD853F;
+            margin-top: 2px;
+        }
+
+        .logo-text .established {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            line-height: 0.1;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-centered {
+            position: absolute;
+            left: 50%;
+            top: 38%; /* tweak this value if needed */
+            transform: translate(-50%, -50%);
+        }
+
+        .nav-centered ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+        }
+
+        .dropdown-content a {
+            color: #8B4513 !important;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f9f9f9;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8B4513;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #CD853F;
+        }
+
+        /* Oranges Page Styles */
+        .oranges-page {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .oranges-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .orange-products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .orange-product {
+            text-align: center;
+        }
+
+        /* Company Info Section */
+        .company-info-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+            align-items: start;
+            margin-bottom: 80px;
+        }
+
+        .company-text {
+            padding-right: 20px;
+        }
+
+        .company-text h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .company-text p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .on-demand-card {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .on-demand-card h3 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: #FF8C00;
+            margin: 0 auto 20px;
+        }
+
+        .on-demand-card p {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .on-demand-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .on-demand-card strong {
+            color: #333;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            text-align: center;
+            margin-top: 80px;
+            padding: 60px 0;
+        }
+
+        .quote-section h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .quote-section .highlight {
+            color: #FF8C00;
+        }
+
+        .quote-section .divider {
+            width: 80px;
+            height: 4px;
+            background: #FF8C00;
+            margin: 0 auto 20px;
+        }
+
+        .quote-section p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quote-btn {
+            background: #8B4513;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .quote-btn:hover {
+            background: #A0522D;
+        }
+
+        /* Orange Tree */
+        .orange-tree-background {
+        background: #f0f0f0 url('assets/tree.jpg') no-repeat;
+        background-size: contain;
+        background-position: center calc(100% + 40px); 
+        position: fixed;
+        width: 100%;
+        height: 100vh;
+        animation: swayTree 10s ease-in-out infinite alternate;
+        opacity: 0.1;
+        pointer-events: none;
+        z-index: 1;
+        }
+
+         /* Tree Sway Animation */
+        @keyframes swayTree {
+        0% {
+            transform: translateX(-10px) rotate(-1deg);
+        }
+        100% {
+            transform: translateX(10px) rotate(1deg);
+        }
+        }
+
+        /* Footer */
+        footer {
+            background: rgb(117, 81, 53);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #e7ba8d;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #CD853F;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .logo .company-main {
+                font-size: 28px;
+            }
+
+            .logo .company-sub {
+                font-size: 16px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .dropdown-content {
+                position: static;
+                display: block;
+                box-shadow: none;
+                background: #f9f9f9;
+                margin-top: 10px;
+            }
+
+            .oranges-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .company-info-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .company-text {
+                padding-right: 0;
+            }
+
+            .company-text h2 {
+                font-size: 28px;
+            }
+
+            .orange-products {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .quote-section h2 {
+                font-size: 28px;
+            }
+
+            .quote-section p {
+                padding: 0 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .oranges-page {
+                padding: 40px 0;
+            }
+
+            .company-text h2 {
+                font-size: 24px;
+            }
+
+            .on-demand-card {
+                padding: 20px;
+            }
+
+            .quote-section {
+                padding: 40px 0;
+            }
+
+            .quote-btn {
+                padding: 12px 30px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="orange-tree-background"></div>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="social-links">
+                    <a href="mailto:alqamartradingenterprises@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.linkedin.com/company/example" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/example" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://twitter.com/example" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/example" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="header-main">
+                <a href="home.html" class="logo">
+                    <img src="assets/logo.png" alt="Al Qamar Logo" class="logo-img">
+                    <div class="logo-text">
+                        <div class="company-main">Al Qamar</div>
+                        <div class="company-sub">Trading Enterprises</div>
+                        <div class="established">Since 1972</div>
+                    </div>
+                </a>
+                <div class="nav-wrapper">
+                <nav class="nav-centered">
+                    <ul>
+                        <li><a href="oranges.html">Oranges</a></li>
+                        <li class="dropdown">
+                            <a href="edible.html">Edible Salt <i class="fas fa-caret-down"></i></a>
+                            <div class="dropdown-content">
+                                <a href="#pink-salt">Pink Salt</a>
+                                <a href="#white-salt">White Salt</a>
+                            </div>
+                        </li>
+                        <li><a href="animal.html">Animal Lick Salt</a></li>
+                        <li><a href="bath.html">Bath Salt</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Oranges Page -->
+    <section class="oranges-page">
+        <div class="container">
+            <div class="oranges-content">
+                <div class="oranges-text">
+                    <h2 style="font-size: 42px; color: #333; margin-bottom: 30px; font-weight: bold;">Premium Oranges</h2>
+                    <div style="width: 60px; height: 4px; background: #FF8C00; margin-bottom: 30px;"></div>
+                    <p style="font-size: 16px; color: #666; line-height: 1.8; margin-bottom: 20px;">
+                        We are the leading bulk citrus supplier, manufacturer & exporter in Pakistan, delivering premium quality fresh oranges worldwide. Our oranges are carefully harvested from the finest orchards, preserving their natural sweetness and nutritional value.
+                    </p>
+                    <p style="font-size: 16px; color: #666; line-height: 1.8;">
+                        Our vitamin C-rich oranges undergo careful selection and quality control, ensuring a truly premium product. Their natural sweetness and vibrant flavor make them perfect for fresh consumption, juice production, or culinary applications.
+                    </p>
+                </div>
+                <div class="oranges-image" style="text-align: center;">
+                    <img src="./assets/alqamar.jpg" alt="Al Qamar Oranges" style="width: 300px; height: 300px; object-fit: cover; margin-bottom: 20px;">
+                    <div style="font-size: 24px; font-weight: bold; color: #8B4513;">Al Qamar</div>
+                    <div style="font-size: 14px; color: #666;">Since 2007</div>
+                </div>
+            </div>
+
+            <!-- Company Info Section -->
+            <div class="company-info-section">
+                <div class="company-text">
+                    <h2>Al Qamar Trading Enterprises - One of the top Wholesale Orange Exporter and Supplier</h2>
+                    <p>
+                        Since 2007, Al Qamar Citrus has been supplying premium oranges to 40+ countries. As leading citrus fruit suppliers in Pakistan, we supply 100% fresh grade oranges in wholesale quantities. Our range includes Mandarin, ousambi and Fruiter oranges, available in various sizes and meeting International Quality Standards.
+                    </p>
+                    <p>
+                        We as a premium orange supplier in Pakistan, supply fresh citrus fruits in bulk to traders, brands, and wholesalers worldwide. We offer oranges with customizable packaging at competitive prices, helping our customers expand their presence in the fresh fruit market.
+                    </p>
+                </div>
+                <div class="on-demand-card">
+                    <h3>On Demand</h3>
+                    <div class="divider"></div>
+                    <p>Any <strong>size / grade</strong> can be supplied.</p>
+                    <p>Packing: <strong>Bulk & Retail</strong><br>5 kg, 10 kg, 15 kg cartons.</p>
+                    <p><strong>Private labels</strong> / brands can be placed.</p>
+                </div>
+            </div>
+
+            <!-- Quote Section -->
+            <div class="quote-section">
+                <h2>Get A <span class="highlight">Quote</span></h2>
+                <div class="divider"></div>
+                <p>
+                    Al Qamar Trading Enterprises is a leading premium orange supplier and exporter in Pakistan. If you want to buy fresh oranges in bulk, feel free to contact us.
+                </p>
+                <a href="o_contactus.html" class="quote-btn">REQUEST FOR QUOTATION</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Al Qamar Trading Enterprises</h3>
+                    <p>Leading manufacturer and exporter of premium Himalayan Pink Salt products and fresh citrus fruits since 1972. Serving clients worldwide with quality and excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="oranges.html">Oranges</a></p>
+                    <p><a href="edible.html">Edible Salt</a></p>
+                    <p><a href="bath.html">Bath Salt</a></p>
+                    <p><a href="animal.html">Animal Lick Salt</a></p>
+                    <p><a href="about.html">About Us</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Products</h3>
+                    <p><a href="#">Oranges</a></p>
+                    <p><a href="#">Pink Salt</a></p>
+                    <p><a href="#">White Salt</a></p>
+                    <p><a href="#">Bath Salt</a></p>
+                    <p><a href="#">Animal Lick Salt</a></p>
+                    <p><a href="#">Private Labeling</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>📧 alqamartradingenterprises@gmail.com</p>
+                    <p>📞 +92 310 4602355</p>
+                    <p>📍 Sargodha, Pakistan</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Al Qamar Trading Enterprises. All rights reserved. | Since 1972</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                header.style.background = 'white';
+            }
+        });
+    </script>
+</body>
+</html>
