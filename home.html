@@ -4,7 +4,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Al Qamar Salt Enterprises</title>
+    <title>Al Qamar Trading Enterprises</title>
     <style>
         * {
             margin: 0;
@@ -22,6 +22,18 @@
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
         }
 
         /* Header */
@@ -158,11 +170,16 @@
         .mobile-menu-btn {
             display: none;
             flex-direction: column;
-            cursor: pointer;
-            padding: 10px;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
             background: none;
             border: none;
-            z-index: 1001;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1005;
+            position: relative;
         }
 
         .hamburger {
@@ -186,16 +203,16 @@
             transform: rotate(45deg) translate(-5px, -6px);
         }
 
-/* Mobile Drawer - Fixed */
+        /* Mobile Drawer */
         .mobile-drawer {
             position: fixed;
             top: 0;
             right: -100%;
-            width: 320px;
+            width: 280px;
             height: 100vh;
-            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            background: linear-gradient(135deg, #755135 0%, #755135 100%);
             box-shadow: -10px 0 30px rgba(0,0,0,0.3);
-            transition: right 0.3s ease-in-out;
+            transition: right 0.4s ease-in-out;
             z-index: 1001;
             padding: 80px 0 30px;
             overflow-y: auto;
@@ -234,7 +251,7 @@
 
         .mobile-drawer a:hover {
             background: rgba(255, 255, 255, 0.1);
-            color: #FFD700;
+            color: white;
             padding-left: 35px;
         }
 
@@ -245,7 +262,7 @@
             top: 0;
             bottom: 0;
             width: 3px;
-            background: #FFD700;
+            background: white;
             transform: scaleY(0);
             transition: transform 0.3s ease;
         }
@@ -254,75 +271,73 @@
             transform: scaleY(1);
         }
 
-        .mobile-drawer .dropdown {
-            position: relative;
-        }
-
         .mobile-drawer .dropdown-toggle {
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
-            padding: 18px 25px;
             color: white;
             font-weight: 500;
             font-size: 16px;
             transition: all 0.3s ease;
             letter-spacing: 0.5px;
             text-decoration: none;
+            background: none;
+            border: none;
+            width: 100%;
+            padding: 18px 25px;
         }
 
         .mobile-drawer .dropdown-toggle:hover {
             background: rgba(255, 255, 255, 0.1);
-            color: #FFD700;
-            padding-left: 35px;
+            color: white;
         }
 
         .mobile-drawer .dropdown-toggle i {
             transition: transform 0.3s ease;
+            color: white;
+            transform: rotate(180deg);
             font-size: 14px;
+        }
+
+        .mobile-drawer .dropdown-toggle.active i {
+            transform: rotate(0deg);
         }
 
         .mobile-drawer .dropdown-content {
             display: none;
-            background: rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0);
             position: static;
             box-shadow: none;
             border-radius: 0;
             margin: 0;
+            color: white;
             backdrop-filter: blur(5px);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
         }
 
         .mobile-drawer .dropdown-content.active {
             display: block;
-            animation: slideDown 0.3s ease;
+            max-height: 200px;
         }
 
         .mobile-drawer .dropdown-content a {
             padding: 15px 45px;
             font-size: 14px;
-            color: #E0E0E0;
+            color: white !important;
             background: transparent;
             border-left: 2px solid transparent;
         }
 
         .mobile-drawer .dropdown-content a:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: #FFD700;
-            border-left-color: #FFD700;
+            background: linear-gradient(135deg, #5D4037 0%, #755135 100%);
+            color: white !important;
+            border-left-color: white;
             padding-left: 55px;
         }
 
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                max-height: 0;
-            }
-            to {
-                opacity: 1;
-                max-height: 200px;
-            }
-        }
         /* Mobile Overlay */
         .mobile-overlay {
             position: fixed;
@@ -366,6 +381,38 @@
             margin-right: auto;
         }
 
+        @media (max-width: 992px) {
+            .hero {
+                padding: 100px 0;
+            }
+            
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .hero p {
+                font-size: 17px;
+                padding: 0 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+                line-height: 1.2;
+            }
+            
+            .hero p {
+                font-size: 15px;
+                padding: 0 20px;
+            }
+        }
+
+
         /* Product Categories */
         .product-categories {
             padding: 80px 0;
@@ -398,6 +445,7 @@
         @media (max-width: 600px) {
             .categories-grid {
                 grid-template-columns:  repeat(2, 1fr);
+                gap: 12px;
             }
         }
 
@@ -420,6 +468,7 @@
         @media (max-width: 600px) {
             .main-categories-grid {
                 grid-template-columns: 1fr;
+                gap: 12px;
             }
         }
 
@@ -430,6 +479,11 @@
             text-align: center;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             transition: transform 0.3s, box-shadow 0.3s;
+        }
+        @media  (max-width: 600px){
+            .category-card {
+                padding: 15px; 
+            }
         }
 
         .category-card:hover {
@@ -443,9 +497,21 @@
             margin-bottom: 15px;
         }
 
+        @media (max-width: 600px){
+            .category-card h3 {
+                font-size: 18px; 
+            }
+        }
+
         .category-card p {
             color: #666;
             line-height: 1.6;
+        }
+
+        @media (max-width: 600px){
+            .category-card p {
+                font-size: 14px;
+            }
         }
 
         /* Company Stats */
@@ -494,6 +560,45 @@
             margin-top: 10px;
         }
 
+        @media (max-width: 992px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .company-info h2 {
+                font-size: 28px;
+            }
+            
+            .company-info .subtitle {
+                font-size: 18px;
+            }
+            
+            .stat-number {
+                font-size: 42px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .company-stats {
+                padding: 40px 0;
+            }
+            
+            .stat-number {
+                font-size: 36px;
+            }
+            
+            .stat-label {
+                font-size: 16px;
+            }
+        }
+
+
         /* Product Range */
         .product-range {
             padding: 80px 0;
@@ -529,6 +634,42 @@
             line-height: 1.6;
         }
 
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .product-card {
+                padding: 25px;
+            }
+            
+            .product-card h3 {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .product-card {
+                padding: 20px;
+            }
+            
+            .product-card h3 {
+                font-size: 20px;
+            }
+            
+            .product-card img {
+                width: 100px !important;
+                height: 100px !important;
+            }
+        }
+
+
         /* About Section */
         .about-section {
             background: #f9f9f9;
@@ -552,6 +693,25 @@
             color: #666;
             line-height: 1.8;
             margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .about-section {
+                padding: 60px 0;
+            }
+            
+            .about-content {
+                padding: 0 20px;
+            }
+            
+            .about-content h2 {
+                font-size: 28px;
+            }
+            
+            .about-content p {
+                font-size: 16px;
+                line-height: 1.6;
+            }
         }
 
         /* Footer */
@@ -591,16 +751,67 @@
             color: #999;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header-top {
-                display: none;
+        @media (max-width: 992px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
             }
+        }
 
-            .header-main {
+        @media (max-width: 600px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            footer {
+                padding: 40px 0 15px;
+            }
+            
+            .footer-section {
+                text-align: center;
+            }
+            
+            .footer-section h3 {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-categories,
+            .product-range,
+            .about-section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-categories,
+            .product-range,
+            .about-section {
+                padding: 40px 0;
+            }
+            
+            .section-title {
+                font-size: 22px;
+                margin-bottom: 30px;
+            }
+        }
+
+    
+        /*Logo Responsiveness */
+        @media (max-width: 768px) {
+.header-main {
                 padding: 15px 0;
             }
 
+            .nav-centered {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
             .logo-text .company-main {
                 font-size: 24px;
             }
@@ -612,53 +823,61 @@
             .logo-img {
                 height: 60px;
             }
+        }
 
-            .nav-centered {
-                display: none;
+        @media (max-width: 480px) {
+            .logo {
+                gap: 10px;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+            
+            .logo-text .company-main {
+                font-size: 22px;
+            }
+            
+            .logo-text .company-sub {
+                font-size: 11px;
+            }
+            
+            .logo-text .established {
+                font-size: 10px;
+            }
+        }
+
+        /* Mobile Header - Consistent Social Icons */
+        @media (max-width: 768px) {
+            .header-top {
+                display: block;
+                padding: 8px 0;
+                text-align: center;
             }
 
-            .mobile-menu-btn {
-                display: flex;
+            .header-top .social-links {
+                display: inline-flex;
+                gap: 14px;
+                margin-right: 0;
+                justify-content: center;
             }
 
-            .hero h1 {
-                font-size: 32px;
-            }
-
-            .hero p {
-                font-size: 16px;
-                padding: 0 20px;
-            }
-
-            .section-title {
-                font-size: 28px;
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .about-content p {
-                font-size: 16px;
+            .header-top .social-links a {
+                font-size: 15px;
             }
         }
 
         @media (max-width: 480px) {
-            .mobile-drawer {
-                width: 280px;
-                right: -280px;
+            .header-top {
+                padding: 6px 0;
             }
 
-            .hero {
-                padding: 80px 0;
+            .header-top .social-links {
+                gap: 11px;
             }
 
-            .hero h1 {
-                font-size: 28px;
-            }
-
-            .section-title {
-                font-size: 24px;
+            .header-top .social-links a {
+                font-size: 14px;
             }
         }
     </style>
@@ -673,10 +892,9 @@
             <div class="container">
                 <div class="social-links">
                     <a href="mailto:alqamartradingenterprises@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/company/example" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.facebook.com/example" target="_blank"><i class="fab fa-facebook"></i></a>
-                    <a href="https://twitter.com/example" target="_blank"><i class="fab fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/example" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/al-qamar-trading-enterprises-14b32b423/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/share/1BkfUbzueV/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/alqamartradingenterprises?utm_source=qr&igsh=MTh5a3kzbW51MHkwaA==" target="_blank"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
@@ -686,7 +904,7 @@
                     <img src="assets/logo.png" alt="Al Qamar Logo" class="logo-img">
                     <div class="logo-text">
                         <div class="company-main">Al Qamar</div>
-                        <div class="company-sub">Salt Enterprises</div>
+                        <div class="company-sub">Trading Enterprises</div>
                         <div class="established">Since 1972</div>
                     </div>
                 </a>
@@ -694,14 +912,7 @@
                 <!-- Desktop Navigation -->
                 <nav class="nav-centered">
                     <ul>
-                        <!-- <li><a href="oranges.html">Oranges</a></li> -->
-                        <li class="dropdown">
-                            <a href="edible.html">Edible Salt <i class="fas fa-caret-down"></i></a>
-                            <div class="dropdown-content">
-                                <a href="#pink-salt">Pink Salt</a>
-                                <a href="#white-salt">White Salt</a>
-                            </div>
-                        </li>
+                        <li><a href="edible.html">Edible Salt</a></li>
                         <li><a href="animal.html">Animal Lick Salt</a></li>
                         <li><a href="bath.html">Bath Salt</a></li>
                         <li><a href="about.html">About Us</a></li>
@@ -716,33 +927,23 @@
                 </button>
             </div>
         </div>
-
-        <!-- Mobile Drawer -->
-        <div class="mobile-drawer" id="mobileDrawer">
-            <ul>
-                <li><a href="oranges.html">Oranges</a></li>
-                <li class="dropdown">
-                    <div class="dropdown-toggle" onclick="toggleMobileDropdown(this)">
-                        <a href="edible.html">Edible Salt</a>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="dropdown-content">
-                        <a href="#pink-salt">Pink Salt</a>
-                        <a href="#white-salt">White Salt</a>
-                    </div>
-                </li>
-                <li><a href="animal.html">Animal Lick Salt</a></li>
-                <li><a href="bath.html">Bath Salt</a></li>
-                <li><a href="about.html">About Us</a></li>
-            </ul>
-        </div>
     </header>
+
+    <!-- Mobile Drawer -->
+    <nav class="mobile-drawer" id="mobileDrawer">
+        <ul>
+            <li><a href="edible.html">Edible Salt</a></li>
+            <li><a href="animal.html">Animal Lick Salt</a></li>
+            <li><a href="bath.html">Bath Salt</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+    </nav>
 
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
             <h1>Wholesale Himalayan Pink Salt Exporter from Pakistan</h1>
-            <p>Established in 1972, Al Qamar Salt Enterprises is Pakistan's leading manufacturer and exporter of premium-quality Himalayan Pink Salt. We proudly serve clients in over 85 countries with products rooted in purity, tradition, and excellence.</p>
+            <p>Established in 1972, Al Qamar Trading Enterprises is Pakistan's leading manufacturer and exporter of premium-quality Himalayan Pink Salt. We proudly serve clients in over 85 countries with products rooted in purity, tradition, and excellence.</p>
         </div>
     </section>
 
@@ -817,7 +1018,7 @@
         <div class="container">
             <h2 class="section-title">Himalayan Rock Salt Products</h2>
             <p style="text-align: center; max-width: 800px; margin: 0 auto; color: #666; font-size: 18px;">
-                Al Qamar Salt Enterprises provides Bulk Himalayan Pink Salt Private Labeling and customization services, offering eco-friendly packaging options for its Himalayan salt products to meet client-specific needs. Whether you're a wholesaler or looking to build your own brand, enjoy our high-quality Himalayan rock salt products, available in both bulk and retail packaging at competitive prices.
+                Al Qamar Trading Enterprises provides Bulk Himalayan Pink Salt Private Labeling and customization services, offering eco-friendly packaging options for its Himalayan salt products to meet client-specific needs. Whether you're a wholesaler or looking to build your own brand, enjoy our high-quality Himalayan rock salt products, available in both bulk and retail packaging at competitive prices.
             </p>
             <br>
             <br>
@@ -872,7 +1073,7 @@
     <section class="about-section">
         <div class="container">
             <div class="about-content">
-                <h2>About Al Qamar Salt Enterprises</h2>
+                <h2>About Al Qamar Trading Enterprises</h2>
                 <p>With over 53 years of experience, the Himalayan Salt Company has earned a reputation as a trusted manufacturer and supplier of premium quality bulk Himalayan Pink Salt in Pakistan.</p>
                 <p>As your trusted Himalayan Pink Salt Suppliers in Pakistan, we take pride in utilizing modern technology in our salt factories in Pakistan to ensure that our products meet international standards of excellence. In our factories, we prioritize a positive environment and ensure our workers receive their rights and good treatment.</p>
                 <!-- <p>Al-Qamar Citrus proudly exports farm-fresh oranges that are handpicked at peak ripeness, carefully polished, and expertly packed for international markets. From our orchards to your table, we deliver vibrant flavor and premium quality that reflect the richness of Pakistan's citrus heritage.</p> -->
@@ -885,7 +1086,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>Al Qamar Salt Enterprises</h3>
+                    <h3>Al Qamar Trading Enterprises</h3>
                     <p>Leading manufacturer and exporter of premium Himalayan Pink Salt products since 1972. Serving clients worldwide with quality and excellence.</p>
                 </div>
                 <div class="footer-section">
@@ -913,7 +1114,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Al Qamar Salt Enterprises. All rights reserved. | Since 1972</p>
+                <p>&copy; 2024 Al Qamar Trading Enterprises. All rights reserved. | Since 1972</p>
             </div>
         </div>
     </footer>
@@ -935,12 +1136,13 @@
         mobileOverlay.addEventListener('click', toggleMobileMenu);
 
         // Mobile dropdown functionality
-        function toggleMobileDropdown(element) {
-            const dropdownContent = element.nextElementSibling;
-            const chevron = element.querySelector('.fa-chevron-down');
+        function toggleMobileDropdown(button) {
+            const parent = button.parentElement;
+            const dropdownContent = parent.querySelector('.dropdown-content');
             
+            // Toggle the active class
+            button.classList.toggle('active');
             dropdownContent.classList.toggle('active');
-            chevron.style.transform = dropdownContent.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
         // Smooth scrolling for navigation links

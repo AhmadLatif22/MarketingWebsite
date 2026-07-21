@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edible Salt - Al Qamar Salt Enterprises</title>
+    <title>Edible Salt - Al Qamar Trading Enterprises</title>
     <style>
         * {
             margin: 0;
@@ -23,6 +22,18 @@
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
         }
 
         /* Header */
@@ -69,6 +80,7 @@
 
         .logo-img {
             height: 75px;
+            width: auto;
         }
 
         .logo-text {
@@ -97,16 +109,11 @@
             line-height: 0.1;
         }
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-
+        /* Desktop Navigation */
         .nav-centered {
             position: absolute;
             left: 50%;
-            top: 38%; /* tweak this value if needed */
+            top: 38%;
             transform: translate(-50%, -50%);
         }
 
@@ -132,6 +139,10 @@
             left: 0;
         }
 
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
         .dropdown-content a {
             color: #8B4513 !important;
             padding: 12px 16px;
@@ -144,10 +155,6 @@
             background-color: #f9f9f9;
         }
 
-        .dropdown:hover .dropdown-content {
-            display: block;
-        }
-
         nav a {
             text-decoration: none;
             color: #8B4513;
@@ -158,6 +165,204 @@
 
         nav a:hover {
             color: #CD853F;
+        }
+
+        .desktop-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1005;
+            position: relative;
+        }
+
+        .hamburger {
+            width: 25px;
+            height: 3px;
+            background-color: #8B4513;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .mobile-menu-btn.active .hamburger:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .mobile-menu-btn.active .hamburger:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active .hamburger:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(135deg, #755135 0%, #755135 100%);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+            transition: right 0.4s ease-in-out;
+            z-index: 1001;
+            padding: 80px 0 30px;
+            overflow-y: auto;
+        }
+
+        .mobile-drawer.active {
+            right: 0;
+        }
+
+        .mobile-drawer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .mobile-drawer li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .mobile-drawer li:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-drawer a {
+            display: block;
+            padding: 18px 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        .mobile-drawer a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding-left: 35px;
+        }
+
+        .mobile-drawer a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: white;
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-drawer a:hover::before {
+            transform: scaleY(1);
+        }
+
+        .mobile-drawer .dropdown-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            background: none;
+            border: none;
+            width: 100%;
+            padding: 18px 25px;
+        }
+
+        .mobile-drawer .dropdown-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .mobile-drawer .dropdown-toggle i {
+            transition: transform 0.3s ease;
+            color: white;
+            transform: rotate(180deg);
+            font-size: 14px;
+        }
+
+        .mobile-drawer .dropdown-toggle.active i {
+            transform: rotate(0deg);
+        }
+
+        .mobile-drawer .dropdown-content {
+            display: none;
+            background: rgba(255, 255, 255, 0);
+            position: static;
+            box-shadow: none;
+            border-radius: 0;
+            margin: 0;
+            color: white;
+            backdrop-filter: blur(5px);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-drawer .dropdown-content.active {
+            display: block;
+            max-height: 200px;
+        }
+
+        .mobile-drawer .dropdown-content a {
+            padding: 15px 45px;
+            font-size: 14px;
+            color: white !important;
+            background: transparent;
+            border-left: 2px solid transparent;
+        }
+
+        .mobile-drawer .dropdown-content a:hover {
+            background: linear-gradient(135deg, #5D4037 0%, #755135 100%);
+            color: white !important;
+            border-left-color: white;
+            padding-left: 55px;
+        }
+
+        /* Mobile Overlay */
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            z-index: 999;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
         }
 
         /* Edible Salt Page Styles */
@@ -185,10 +390,11 @@
             text-align: center;
         }
 
-        /* Company Info Section - FIXED */
+        /* Company Info Section */
         .company-info-section {
             display: grid;
             grid-template-columns: 2fr 1fr;
+            padding: 20px;
             gap: 60px;
             align-items: start;
             margin-top: 80px;
@@ -284,33 +490,36 @@
             color: #999;
         }
 
-        /* Responsive */
+        /* MOBILE RESPONSIVENESS FOR EDIBLE PAGE */
         @media (max-width: 768px) {
-            .header-main {
-                flex-direction: column;
-                gap: 20px;
+            /* Header Mobile Adjustments */
+.header-main {
+                padding: 15px 0;
             }
 
-            .logo .company-main {
-                font-size: 28px;
+            .nav-centered {
+                display: none !important;
             }
 
-            .logo .company-sub {
-                font-size: 16px;
+            .mobile-menu-btn {
+                display: flex !important;
             }
 
-            nav ul {
-                flex-direction: column;
-                gap: 15px;
-                text-align: center;
+            .logo-text .company-main {
+                font-size: 24px;
             }
 
-            .dropdown-content {
-                position: static;
-                display: block;
-                box-shadow: none;
-                background: #f9f9f9;
-                margin-top: 10px;
+            .logo-text .company-sub {
+                font-size: 14px;
+            }
+
+            .logo-img {
+                height: 60px;
+            }
+
+            /* Edible Salt Page Mobile */
+            .edible-salt-page {
+                padding: 60px 0;
             }
 
             .edible-content {
@@ -318,20 +527,33 @@
                 gap: 40px !important;
             }
 
+            .edible-content .edible-text h2 {
+                font-size: 32px !important;
+            }
+
+            .edible-content .edible-image img {
+                width: 100% !important;
+                max-width: 400px !important;
+                height: auto !important;
+            }
+
+            /* Salt Products Mobile */
             .salt-products {
-                gap: 30px !important;
+                gap: 50px !important;
                 flex-direction: column;
                 align-items: center;
             }
 
-            .salt-product div[style*="width: 200px"] {
+            .salt-product-circle {
                 width: 150px !important;
                 height: 150px !important;
             }
 
+            /* Company Info Section Mobile */
             .company-info-section {
                 grid-template-columns: 1fr !important;
                 gap: 40px !important;
+                margin-top: 60px;
             }
 
             .company-info-text {
@@ -341,20 +563,189 @@
             .company-info-text h2 {
                 font-size: 28px;
             }
+
+            /* Quote Section Mobile */
+            .quote-section {
+                padding: 60px 0 !important;
+            }
+
+            .quote-section h2 {
+                font-size: 28px !important;
+            }
+
+            .quote-section p {
+                font-size: 15px !important;
+                padding: 0 20px !important;
+            }
+
+            .quote-section a {
+                padding: 12px 30px !important;
+                font-size: 14px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Extra Small Mobile Adjustments */
+            .logo {
+                gap: 10px;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+            
+            .logo-text .company-main {
+                font-size: 22px;
+            }
+            
+            .logo-text .company-sub {
+                font-size: 11px;
+            }
+            
+            .logo-text .established {
+                font-size: 10px;
+            }
+
+            .edible-salt-page {
+                padding: 40px 0;
+            }
+
+            .edible-content .edible-text h2 {
+                font-size: 26px !important;
+            }
+
+            .edible-content .edible-text p {
+                font-size: 15px !important;
+            }
+
+            .salt-products {
+                gap: 30px !important;
+            }
+
+            .salt-product-circle {
+                width: 120px !important;
+                height: 120px !important;
+            }
+
+            .salt-product h3 {
+                font-size: 18px !important;
+            }
+
+            .company-info-text h2 {
+                font-size: 24px;
+            }
+
+            .company-info-text p {
+                font-size: 15px;
+            }
+
+            .on-demand-box {
+                padding: 20px;
+            }
+
+            .on-demand-box h3 {
+                font-size: 20px;
+            }
+
+            .on-demand-box p {
+                font-size: 14px;
+            }
+        }
+
+        /* Footer Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            footer {
+                padding: 40px 0 15px;
+            }
+            
+            .footer-section {
+                text-align: center;
+            }
+            
+            .footer-section h3 {
+                font-size: 18px;
+            }
+        }
+
+        /* Mobile Drawer Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .mobile-drawer {
+                width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mobile-drawer {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .mobile-drawer {
+                width: 100%;
+            }
+        }
+
+        /* Mobile Header - Consistent Social Icons */
+        @media (max-width: 768px) {
+            .header-top {
+                display: block;
+                padding: 8px 0;
+                text-align: center;
+            }
+
+            .header-top .social-links {
+                display: inline-flex;
+                gap: 14px;
+                margin-right: 0;
+                justify-content: center;
+            }
+
+            .header-top .social-links a {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-top {
+                padding: 6px 0;
+            }
+
+            .header-top .social-links {
+                gap: 11px;
+            }
+
+            .header-top .social-links a {
+                font-size: 14px;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
     <!-- Header -->
     <header>
         <div class="header-top">
             <div class="container">
                 <div class="social-links">
                     <a href="mailto:alqamartradingenterprises@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/company/example" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.facebook.com/example" target="_blank"><i class="fab fa-facebook"></i></a>
-                    <a href="https://twitter.com/example" target="_blank"><i class="fab fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/example" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/al-qamar-trading-enterprises-14b32b423/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/share/1BkfUbzueV/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/alqamartradingenterprises?utm_source=qr&igsh=MTh5a3kzbW51MHkwaA==" target="_blank"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
@@ -364,31 +755,41 @@
                     <img src="assets/logo.png" alt="Al Qamar Logo" class="logo-img">
                     <div class="logo-text">
                         <div class="company-main">Al Qamar</div>
-                        <div class="company-sub">Salt Enterprises</div>
+                        <div class="company-sub">Trading Enterprises</div>
                         <div class="established">Since 1972</div>
                     </div>
                 </a>
-                <div class="nav-wrapper">
+
+                <!-- Desktop Navigation -->
                 <nav class="nav-centered">
                     <ul>
-                        <!-- <li><a href="oranges.html">Oranges</a></li> -->
-                        <li class="dropdown">
-                            <a href="edible.html">Edible Salt <i class="fas fa-caret-down"></i></a>
-                            <div class="dropdown-content">
-                                <a href="#pink-salt">Pink Salt</a>
-                                <a href="#white-salt">White Salt</a>
-                            </div>
-                        </li>
+                        <li><a href="edible.html">Edible Salt</a></li>
                         <li><a href="animal.html">Animal Lick Salt</a></li>
                         <li><a href="bath.html">Bath Salt</a></li>
                         <li><a href="about.html">About Us</a></li>
                     </ul>
                 </nav>
-                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <div class="hamburger"></div>
+                    <div class="hamburger"></div>
+                    <div class="hamburger"></div>
+                </button>
             </div>
         </div>
     </header>
 
+    <!-- Mobile Drawer -->
+    <nav class="mobile-drawer" id="mobileDrawer">
+        <ul>
+            <li><a href="edible.html">Edible Salt</a></li>
+            <li><a href="animal.html">Animal Lick Salt</a></li>
+            <li><a href="bath.html">Bath Salt</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+    </nav>
+    
     <!-- Edible Salt Page -->
     <section class="edible-salt-page">
         <div class="container">
@@ -430,12 +831,12 @@
                 </div>
             </div>
 
-            <!-- Company Info Section - FIXED -->
+            <!-- Company Info Section -->
             <div class="company-info-section">
                 <div class="company-info-text">
-                    <h2>Al Qamar Salt Enterprises - One of the top Wholesale Himalayan Salt Exporter and Manufacturer</h2>
+                    <h2>Al Qamar Trading Enterprises - One of the top Wholesale Himalayan Salt Exporter and Manufacturer</h2>
                     <p>
-                        Since 1972, Al Qamar Salt Enterprises has been supplying Himalayan salt to 40+ countries. We are FDA-approved and certified by Halal, Kosher, GMP, HACCP, ISO, and FSSC. As leading rock salt manufacturers in Pakistan, we supply 100% food-grade edible salt in wholesale quantities. Our range includes pink salt, black salt, and white salt, available in all grain sizes and meeting International Quality Standard.
+                        Since 1972, Al Qamar Trading Enterprises has been supplying Himalayan salt to 40+ countries. We are FDA-approved and certified by Halal, Kosher, GMP, HACCP, ISO, and FSSC. As leading rock salt manufacturers in Pakistan, we supply 100% food-grade edible salt in wholesale quantities. Our range includes pink salt, black salt, and white salt, available in all grain sizes and meeting International Quality Standard.
                     </p>
                     <p>
                         We as a himalayan salt manufacturer in pakistan, supply Himalayan salt in bulk to traders, brands, and wholesalers worldwide. We offer edible salt with customizable packaging at competitive prices, helping our customers expand their presence in the salt market.
@@ -451,11 +852,11 @@
             </div>
 
             <!-- Quote Section -->
-            <div style="text-align: center; margin-top: 80px; padding: 60px 0;">
+            <div class="quote-section" style="text-align: center; margin-top: 80px; padding: 60px 0;">
                 <h2 style="font-size: 36px; color: #333; margin-bottom: 20px;">Get A <span style="color: #CD853F;">Quote</span></h2>
                 <div style="width: 80px; height: 4px; background: #CD853F; margin: 0 auto 20px;"></div>
                 <p style="font-size: 16px; color: #666; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
-                    Al Qamar Salt Enterprises is a leading edible Himalayan salt supplier and exporter in Pakistan. If you want to buy himalayan salt in bulk, feel free to contact us.
+                    Al Qamar Trading Enterprises is a leading edible Himalayan salt supplier and exporter in Pakistan. If you want to buy himalayan salt in bulk, feel free to contact us.
                 </p>
                 <a href="s_contactus.html" style="background: #8B4513; color: white; padding: 15px 40px; border-radius: 5px; text-decoration: none; font-weight: bold; display: inline-block; transition: background 0.3s;">REQUEST FOR QUOTATION</a>
             </div>
@@ -467,7 +868,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>Al Qamar Salt Enterprises</h3>
+                    <h3>Al Qamar Trading Enterprises</h3>
                     <p>Leading manufacturer and exporter of premium Himalayan Pink Salt products since 1972. Serving clients worldwide with quality and excellence.</p>
                 </div>
                 <div class="footer-section">
@@ -495,12 +896,37 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; Al Qamar Salt Enterprises. All rights reserved. | Since 1972</p>
+                <p>&copy; Al Qamar Trading Enterprises. All rights reserved. | Since 1972</p>
             </div>
         </div>
     </footer>
 
     <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        function toggleMobileMenu() {
+            mobileMenuBtn.classList.toggle('active');
+            mobileDrawer.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileDrawer.classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileOverlay.addEventListener('click', toggleMobileMenu);
+
+        // Mobile dropdown functionality
+        function toggleMobileDropdown(button) {
+            const parent = button.parentElement;
+            const dropdownContent = parent.querySelector('.dropdown-content');
+            
+            // Toggle the active class
+            button.classList.toggle('active');
+            dropdownContent.classList.toggle('active');
+        }
+
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -511,6 +937,10 @@
                         behavior: 'smooth',
                         block: 'start'
                     });
+                    // Close mobile menu if open
+                    if (mobileDrawer.classList.contains('active')) {
+                        toggleMobileMenu();
+                    }
                 }
             });
         });
@@ -524,6 +954,35 @@
                 header.style.background = 'white';
             }
         });
+
+        // Close mobile menu when clicking on regular links
+        document.querySelectorAll('.mobile-drawer a:not(.dropdown-toggle)').forEach(link => {
+            link.addEventListener('click', function() {
+                if (mobileDrawer.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // Prevent body scroll when mobile menu is open
+        function toggleBodyScroll(disable) {
+            if (disable) {
+                document.body.style.overflow = 'hidden';
+                document.body.style.position = 'fixed';
+                document.body.style.width = '100%';
+            } else {
+                document.body.style.overflow = '';
+                document.body.style.position = '';
+                document.body.style.width = '';
+            }
+        }
+
+        // Update the mobile menu toggle function
+        const originalToggleMobileMenu = toggleMobileMenu;
+        toggleMobileMenu = function() {
+            originalToggleMobileMenu();
+            toggleBodyScroll(mobileDrawer.classList.contains('active'));
+        };
     </script>
 </body>
 </html>

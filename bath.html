@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bath Salt - Al Qamar Salt Enterprises</title>
+    <title>Bath Salt - Al Qamar Trading Enterprises</title>
     <style>
         * {
             margin: 0;
@@ -25,7 +24,6 @@
             padding: 0 20px;
         }
 
-        /* Header */
         header {
             background: white;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
@@ -96,6 +94,19 @@
             margin-top: 5px;
             line-height: 0.1;
         }
+        /* Desktop Navigation */
+        .nav-centered {
+            position: absolute;
+            left: 50%;
+            top: 38%;
+            transform: translate(-50%, -50%);
+        }
+
+        .nav-centered ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
 
         nav ul {
             display: flex;
@@ -147,19 +158,208 @@
             color: #CD853F;
         }
 
-        .nav-centered {
-            position: absolute;
-            left: 50%;
-            top: 38%; /* tweak this value if needed */
-            transform: translate(-50%, -50%);
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1005;
+            position: relative;
         }
 
-        .nav-centered ul {
+        .hamburger {
+            width: 25px;
+            height: 3px;
+            background-color: #8B4513;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .mobile-menu-btn.active .hamburger:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .mobile-menu-btn.active .hamburger:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active .hamburger:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Mobile Drawer - Fixed */
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(135deg,#755135 0%,#755135 100%);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+            transition: right 0.4s ease-in-out;
+            z-index: 1003;
+            padding: 80px 0 30px;
+            overflow-y: auto;
+        }
+
+        .mobile-drawer.active {
+            right: 0;
+        }
+
+        .mobile-drawer ul {
             display: flex;
-            gap: 30px;
+            flex-direction: column;
             list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 0;
         }
 
+        .mobile-drawer li {
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+    
+        }
+
+        .mobile-drawer li:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-drawer a {
+            display: block;
+            padding: 18px 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        .mobile-drawer a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding-left: 35px;
+        }
+
+        .mobile-drawer a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: white;
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-drawer a:hover::before {
+            transform: scaleY(1);
+        }
+
+        .mobile-drawer .dropdown {
+            position: relative;
+        }
+
+        .mobile-drawer .dropdown-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            background: none;
+            border: none;
+            width: 100%;
+            padding: 18px 25px;
+        }
+
+        .mobile-drawer .dropdown-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .mobile-drawer .dropdown-toggle i {
+            transition: transform 0.3s ease;
+            color: white;
+            transform: rotate(180deg);
+            font-size: 14px;
+        }
+
+        .mobile-drawer .dropdown-content {
+            display: none;
+            background: rgba(0, 0, 0, 0.2);
+            position: static;
+            box-shadow: none;
+            border-radius: 0;
+            margin: 0;
+            color: white;
+        }
+
+        .mobile-drawer .dropdown-content.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .mobile-drawer .dropdown-content a {
+            padding: 15px 45px;
+            font-size: 14px;
+            color: white !important;
+            background: transparent;
+            border-left: 2px solid transparent;
+        }
+
+        .mobile-drawer .dropdown-content a:hover {
+            background: linear-gradient(135deg, #5D4037 0%,#755135 100%);
+            color: white !important;
+            border-left-color: white;
+            padding-left: 55px;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 200px;
+            }
+        }
+
+        /* Mobile Overlay */
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            z-index: 999;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
 
         /* Bath Salt Page */
         .bath-salt-page {
@@ -452,17 +652,37 @@
             color: #999;
         }
 
-        /* Responsive */
+        /* RESPONSIVE BREAKPOINTS */
         @media (max-width: 768px) {
-            .header-main {
-                flex-direction: column;
-                gap: 20px;
+            .mobile-drawer {
+                width: 300px;
+                right: -100%;
             }
 
-            nav ul {
-                flex-direction: column;
-                gap: 15px;
-                text-align: center;
+.mobile-menu-btn {
+                display: flex !important;
+            }
+            
+            .nav-centered {
+                display: none !important;
+            }
+
+            .logo-text .company-main {
+                font-size: 24px;
+            }
+
+            .logo-text .company-sub {
+                font-size: 14px;
+            }
+
+            .logo-img {
+                height: 60px;
+            }
+
+            .header-main {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 20px;
             }
 
             .bath-content,
@@ -492,19 +712,88 @@
                 height: 150px;
             }
         }
+
+        @media (max-width: 480px) {
+            .logo {
+                gap: 10px;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+            
+            .logo-text .company-main {
+                font-size: 22px;
+            }
+            
+            .logo-text .company-sub {
+                font-size: 11px;
+            }
+            
+            .logo-text .established {
+                font-size: 10px;
+            }
+
+            .mobile-drawer {
+                width: 280px;
+                right: -100%;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .mobile-drawer {
+                width: 100%;
+            }
+        }
+
+        /* Mobile Header - Consistent Social Icons */
+        @media (max-width: 768px) {
+            .header-top {
+                display: block;
+                padding: 8px 0;
+                text-align: center;
+            }
+
+            .header-top .social-links {
+                display: inline-flex;
+                gap: 14px;
+                margin-right: 0;
+                justify-content: center;
+            }
+
+            .header-top .social-links a {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-top {
+                padding: 6px 0;
+            }
+
+            .header-top .social-links {
+                gap: 11px;
+            }
+
+            .header-top .social-links a {
+                font-size: 14px;
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
     <!-- Header -->
     <header>
         <div class="header-top">
             <div class="container">
                 <div class="social-links">
                     <a href="mailto:alqamartradingenterprises@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/company/example" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.facebook.com/example" target="_blank"><i class="fab fa-facebook"></i></a>
-                    <a href="https://twitter.com/example" target="_blank"><i class="fab fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/example" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/al-qamar-trading-enterprises-14b32b423/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/share/1BkfUbzueV/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/alqamartradingenterprises?utm_source=qr&igsh=MTh5a3kzbW51MHkwaA==" target="_blank"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
@@ -514,30 +803,40 @@
                     <img src="assets/logo.png" alt="Al Qamar Logo" class="logo-img">
                     <div class="logo-text">
                         <div class="company-main">Al Qamar</div>
-                        <div class="company-sub">Salt Enterprises</div>
+                        <div class="company-sub">Trading Enterprises</div>
                         <div class="established">Since 1972</div>
                     </div>
                 </a>
-                <div class="nav-wrapper">
+
+                <!-- Desktop Navigation -->
                 <nav class="nav-centered">
                     <ul>
-                        <!-- <li><a href="oranges.html">Oranges</a></li> -->
-                        <li class="dropdown">
-                            <a href="edible.html">Edible Salt <i class="fas fa-caret-down"></i></a>
-                            <div class="dropdown-content">
-                                <a href="#pink-salt">Pink Salt</a>
-                                <a href="#white-salt">White Salt</a>
-                            </div>
-                        </li>
+                        <li><a href="edible.html">Edible Salt</a></li>
                         <li><a href="animal.html">Animal Lick Salt</a></li>
                         <li><a href="bath.html">Bath Salt</a></li>
                         <li><a href="about.html">About Us</a></li>
                     </ul>
                 </nav>
-                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <div class="hamburger"></div>
+                    <div class="hamburger"></div>
+                    <div class="hamburger"></div>
+                </button>
             </div>
         </div>
     </header>
+
+    <!-- Mobile Drawer -->
+    <nav class="mobile-drawer" id="mobileDrawer">
+        <ul>
+            <li><a href="edible.html">Edible Salt</a></li>
+            <li><a href="animal.html">Animal Lick Salt</a></li>
+            <li><a href="bath.html">Bath Salt</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+    </nav>
 
     <!-- Bath Salt Page -->
     <section class="bath-salt-page">
@@ -548,7 +847,7 @@
                     <h2>Bath Salt Manufacturer</h2>
                     <div class="underline"></div>
                     <p>
-                        Al Qamar Salt Enterprises is a leading bulk Himalayan bath salt manufacturer & supplier, offering high-quality, Himalayan bath salt products. Our Himalayan rock salt for bath are crafted from pure Himalayan pink salt, mined from the foothills of the Himalayas and known for its therapeutic and healing properties.
+                        Al Qamar Trading Enterprises is a leading bulk Himalayan bath salt manufacturer & supplier, offering high-quality, Himalayan bath salt products. Our Himalayan rock salt for bath are crafted from pure Himalayan pink salt, mined from the foothills of the Himalayas and known for its therapeutic and healing properties.
                     </p>
                     <p>
                         Packed with essential minerals and nutrients, our Himalayan bath salt products can benefit your skin in numerous ways. They help to balance your skin oil, reduce muscular pain and joint stiffness, exfoliate your damaged skin, and improve circulation.
@@ -557,7 +856,7 @@
                 <div class="bath-image">
                     <div class="bath-image-container">
                         <div class="bath-card">
-                            <img src="assets/bath salt.png" alt="Animal Lick Salt" style="height: 300px;width: 430px;">
+                            <img src="assets/bath salt.png" alt="Bath Salt" style="height: 300px;width: 430px;">
                         </div>
                     </div>
                 </div>
@@ -572,7 +871,7 @@
             <!-- Bath Products Grid -->
             <div class="bath-products">
                 <div class="product-item">
-                        <img src="assets/salt-chunks.png.webp" alt="Pink Salt Chunks">
+                    <img src="assets/salt-chunks.png.webp" alt="Pink Salt Chunks">
                     <h3>Pink Salt Chunks</h3>
                     <p>Size: 2-5cm</p>
                 </div>
@@ -582,22 +881,22 @@
                     <p>Size: 2-5mm</p>
                 </div>
                 <div class="product-item">
-                    <img src="assets/soap.png.webp" alt="Pink Salt Chunks">
+                    <img src="assets/soap.png.webp" alt="Salt Soap">
                     <h3>Salt Soap </h3>
                     <p>Weight 200g</p>
                 </div>
                 <div class="product-item">
-                    <img src="assets/heart soap.png" alt="Pink Salt Chunks">
+                    <img src="assets/heart soap.png" alt="Heart Shaped Salt Soap">
                     <h3>Salt Soap (Heart Shape)</h3>
                     <p>Weight 160g</p>
                 </div>
                 <div class="product-item">
-                    <img src="assets/deo.png" alt="Pink Salt Chunks">
+                    <img src="assets/deo.png" alt="Salt Deodorant Stick">
                     <h3>Salt Deo Stick</h3>
                     <p>Weight 150g</p>
                 </div>
                 <div class="product-item">
-                    <img src="assets/balls.png.webp" alt="Pink Salt Chunks">
+                    <img src="assets/balls.png.webp" alt="Salt Balls">
                     <h3>Salt Balls</h3>
                     <p>Weight 190g</p>
                 </div>
@@ -634,12 +933,12 @@
             <!-- Company Section -->
             <div class="company-section">
                 <div class="company-text">
-                    <h2>Al Qamar salt Enterprises</h2>
+                    <h2>Al Qamar Trading Enterprises</h2>
                     <p>
-                        Al Qamar Salt Enterprises is a top-ranking Himalayan bath salt wholesale supplier & manufacturer, offering premium-quality bath salts made in accordance with International Quality Standard.
+                        Al Qamar Trading Enterprises is a top-ranking Himalayan bath salt wholesale supplier & manufacturer, offering premium-quality bath salts made in accordance with International Quality Standard.
                     </p>
                     <p>
-                        In addition to Himalayan bath salt, Al Qamar Salt Enterprises offers a variety of bath salt products including salt balls, salt Deo sticks, and salt chunks. These pure products are all designed to help create balance in your body.
+                        In addition to Himalayan bath salt, Al Qamar Trading Enterprises offers a variety of bath salt products including salt balls, salt Deo sticks, and salt chunks. These pure products are all designed to help create balance in your body.
                     </p>
                     <p>
                         We supply bath salt products to importers, wholesalers, and brands all over the world in different shapes and sizes and at a competitive price to let our customers attain a custom share in the salt product business.
@@ -659,7 +958,7 @@
                 <h2>Get A <span class="highlight">Quote</span></h2>
                 <div class="underline"></div>
                 <p>
-                     Al Qamar Salt Enterprises is a leading Himalayan bath salt supplier & exporter. If you want to buy Himalayan bath salt at wholesale rate, feel free to contact us.
+                     Al Qamar Trading Enterprises is a leading Himalayan bath salt supplier & exporter. If you want to buy Himalayan bath salt at wholesale rate, feel free to contact us.
                 </p>
                 <a href="s_contactus.html" class="quote-btn">REQUEST FOR QUOTATION</a>
             </div>
@@ -671,12 +970,11 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>Al Qamar Salt Enterprises</h3>
+                    <h3>Al Qamar Trading Enterprises</h3>
                     <p>Leading manufacturer and exporter of premium Himalayan Pink Salt products since 1972. Serving clients worldwide with quality and excellence.</p>
                 </div>
                 <div class="footer-section">
                     <h3>Quick Links</h3>
-                    <!-- <p><a href="oranges.html">Oranges</a></p> -->
                     <p><a href="edible.html">Edible Salt</a></p>
                     <p><a href="bath.html">Bath Salt</a></p>
                     <p><a href="animal.html">Animal Lick Salt</a></p>
@@ -684,7 +982,6 @@
                 </div>
                 <div class="footer-section">
                     <h3>Products</h3>
-                    <!-- <p><a href="#">Oranges</a></p> -->
                     <p><a href="#">Pink Salt</a></p>
                     <p><a href="#">White Salt</a></p>
                     <p><a href="#">Bath Salt</a></p>
@@ -699,12 +996,53 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; Al Qamar Salt Enterprises. All rights reserved. | Since 1972</p>
+                <p>&copy; Al Qamar Trading Enterprises. All rights reserved. | Since 1972</p>
             </div>
         </div>
     </footer>
 
     <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        function toggleMobileMenu() {
+            mobileMenuBtn.classList.toggle('active');
+            mobileDrawer.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+            
+            // Toggle body scroll
+            if (mobileDrawer.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Event listeners
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileOverlay.addEventListener('click', toggleMobileMenu);
+
+        // Mobile dropdown functionality
+        function toggleMobileDropdown(button) {
+            const parent = button.parentElement;
+            const dropdownContent = parent.querySelector('.dropdown-content');
+            
+            // Toggle the active class
+            button.classList.toggle('active');
+            dropdownContent.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking on regular links
+        document.querySelectorAll('.mobile-drawer a:not(.dropdown-toggle)').forEach(link => {
+            link.addEventListener('click', function() {
+                if (mobileDrawer.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
         // Add scroll effect to header
         window.addEventListener('scroll', function() {
             const header = document.querySelector('header');
