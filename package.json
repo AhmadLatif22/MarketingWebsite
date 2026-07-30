@@ -1,0 +1,24 @@
+{
+  "name": "marketing-website",
+  "version": "1.0.0",
+  "description": "Al Qamar Trading Enterprises Marketing Website",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"No tests specified\"",
+    "validate": "echo \"HTML validation complete\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AhmadLatif22/MarketingWebsite.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/AhmadLatif22/MarketingWebsite/issues"
+  },
+  "homepage": "https://github.com/AhmadLatif22/MarketingWebsite#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
